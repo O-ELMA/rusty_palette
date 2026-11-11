@@ -50,13 +50,13 @@ This command should install both packages above if you're using an arch-based sy
 1. **Install**:
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/O-ELMA/rusty_palette/master/install | bash
+   curl -fsSL https://raw.githubusercontent.com/O-ELMA/rusty_palette/master/scripts/install.sh | bash
    ```
 
    Or from a clone:
 
    ```bash
-   git clone https://github.com/O-ELMA/rusty_palette.git && cd rusty_palette && bash ./install
+   git clone https://github.com/O-ELMA/rusty_palette.git && cd rusty_palette && bash ./scripts/install.sh
    ```
 
 2. **Run the Program**:
@@ -71,7 +71,7 @@ This command should install both packages above if you're using an arch-based sy
    Run the uninstall script
 
    ```bash
-   bash ./uninstall
+   bash ./scripts/uninstall.sh
    ```
 ---
 
