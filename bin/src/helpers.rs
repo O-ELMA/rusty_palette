@@ -106,12 +106,17 @@ pub fn set_apps_theme(theme_name: &str, app: &App, compiled_regexes: Option<&Vec
     for path in paths {
         let clean_path = path.replace("$USER", &user);
 
-        let mut content = fs::read_to_string(&clean_path).unwrap_or_else(|error| {
-            panic!(
+        let mut content = match fs::read_to_string(&clean_path) {
+            Ok(content) => content,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                eprintln!("⚠️ Skipping missing config file: {}", clean_path);
+                continue;
+            }
+            Err(error) => panic!(
                 "❌ Couldn't read the file [{}] because [{}]",
                 clean_path, error
-            )
-        });
+            ),
+        };
 
         for (i, compiled_regex) in regexes.iter().enumerate() {
             let target = compiled_regex
@@ -165,11 +170,11 @@ pub fn set_folder_icon_color(theme_name: &str, app: &App) {
 
     let theme_dir = data_home.join("icons").join(icon_theme);
     if !theme_dir.is_dir() {
-        panic!(
-            "❌ Couldn't find the user icon theme [{}]. Copy it into [{}] first.",
-            icon_theme,
+        eprintln!(
+            "⚠️ Skipping missing icon theme directory: {}",
             theme_dir.display()
         );
+        return;
     }
 
     let markers = [
@@ -215,9 +220,10 @@ pub fn set_folder_icon_color(theme_name: &str, app: &App) {
     }
 
     if applied == 0 {
-        panic!(
-            "❌ The icon theme [{}] has no files for the color [{}]",
-            icon_theme, mapped_theme
+        eprintln!(
+            "⚠️ No icon files for color [{}] in [{}]",
+            mapped_theme,
+            theme_dir.display()
         );
     }
 }
