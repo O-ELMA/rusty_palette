@@ -15,6 +15,10 @@ A Rust **CLI** tool for applying a set of themes and wallpapers to your system a
    - Neovim
    - Alacritty
    - Btop
+   - Blood-btop
+   - Serein
+   - Gosuto
+   - Winc
    - Rofi
    - Vscodium
    - OpenCode

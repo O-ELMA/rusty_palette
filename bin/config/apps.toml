@@ -132,6 +132,74 @@ target = "color_theme = \"{theme}\""
 key = "{theme}"
 
 [[apps]]
+name = "blood-btop"
+
+[apps.config]
+paths = [
+  "/home/$USER/.config/btop-blood/btop.conf",
+]
+
+[[apps.config.regex]]
+expression = "color_theme\\s*=\\s*\"([^\"]+)\""
+target = "color_theme = \"{theme}\""
+key = "{theme}"
+
+[[apps]]
+name = "serein"
+
+[apps.config]
+paths = [
+  "/home/$USER/.local/share/serein/extensions/themes/active.json",
+]
+
+[[apps.config.regex]]
+expression = "^[a-z0-9-]+$"
+target = "{theme}"
+key = "{theme}"
+
+[apps.config.theme_mapping]
+"catppuccin" = "catppuccin"
+"dracula" = "dracula"
+"everblush" = "everblush"
+"everforest" = "everforest"
+"gruvbox" = "gruvbox"
+"nord" = "nord"
+"rose_pine" = "rose-pine"
+"tokyonight" = "tokyonight"
+"kanagawa" = "kanagawa"
+
+[[apps]]
+name = "gosuto"
+
+[apps.config]
+paths = [
+  "/home/$USER/.config/gosuto/config.toml",
+]
+
+[[apps.config.regex]]
+expression = "palette\\s*=\\s*\"([^\"]+)\""
+target = "palette = \"{theme}\""
+key = "{theme}"
+
+[[apps]]
+name = "winc"
+
+[apps.config]
+paths = [
+  "/home/$USER/.config/winc/config.json",
+]
+
+[[apps.config.regex]]
+expression = "\"theme\"\\s*:\\s*\"[^\"]+\""
+target = "\"theme\": \"dark\""
+key = "{theme}"
+
+[[apps.config.regex]]
+expression = "\"darkTheme\"\\s*:\\s*\"[^\"]+\""
+target = "\"darkTheme\": \"{theme}\""
+key = "{theme}"
+
+[[apps]]
 name = "rofi"
 
 [apps.config]

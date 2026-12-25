@@ -102,6 +102,28 @@ if command -v btop >/dev/null 2>&1; then
     mkdir -p ~/.config/btop/themes && cp "$THEMES"/btop/* ~/.config/btop/themes
 fi
 
+# Check if blood-btop is installed
+if command -v blood-btop >/dev/null 2>&1; then
+    mkdir -p ~/.config/blood-btop/themes && cp "$THEMES"/blood-btop/* ~/.config/blood-btop/themes
+    [ -f ~/.config/blood-btop/btop.conf ] || printf 'color_theme = "gruvbox"\n' > ~/.config/blood-btop/btop.conf
+    [ -e ~/.config/btop-blood ] || ln -s blood-btop ~/.config/btop-blood
+fi
+
+# Check if serein is installed
+if command -v serein >/dev/null 2>&1; then
+    mkdir -p ~/.local/share/serein/extensions/themes && cp -r "$THEMES"/serein/* ~/.local/share/serein/extensions/themes/
+fi
+
+# Check if gosuto is installed
+if command -v gosuto >/dev/null 2>&1 || command -v gosuto-gui >/dev/null 2>&1; then
+    mkdir -p ~/.config/gosuto/themes && cp "$THEMES"/gosuto/* ~/.config/gosuto/themes
+fi
+
+# Check if winc is installed
+if command -v winc >/dev/null 2>&1; then
+    mkdir -p ~/.config/winc/themes && cp "$THEMES"/winc/* ~/.config/winc/themes
+fi
+
 # Check if rofi is installed
 if command -v rofi >/dev/null 2>&1; then
     mkdir -p ~/.config/rofi/themes && cp -r "$THEMES"/rofi/* ~/.config/rofi

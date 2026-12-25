@@ -30,11 +30,24 @@ sed -i '/general\.import = \["~\/\.config\/alacritty\/themes\/.*\.toml"\]/d' ~/.
 configs=(
     alacritty
     btop
+    blood-btop
+    gosuto
+    winc
     rofi
     vesktop
 )
 for config in "${configs[@]}"; do
     rm -rf "$HOME/.config/$config/themes"
+done
+
+if [ -L "$HOME/.config/btop-blood" ]; then
+    rm -f "$HOME/.config/btop-blood"
+elif [ -d "$HOME/.config/btop-blood" ]; then
+    rm -rf "$HOME/.config/btop-blood/themes"
+fi
+
+for theme in catppuccin dracula everblush everforest gruvbox kanagawa nord rose-pine tokyonight; do
+    rm -rf "$HOME/.local/share/serein/extensions/themes/$theme"
 done
 
 # Remove wallpapers ─────────────────────────────────────────────────────────────────────────
